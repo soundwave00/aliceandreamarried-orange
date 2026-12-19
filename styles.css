@@ -320,13 +320,14 @@ button, input, select{ font-family:inherit; font-feature-settings:inherit; }
 .btn-copy{ border:0; background:var(--olive); color:#fff; font-weight:700; font-size:14px; letter-spacing:.04em; padding:11px 20px; border-radius:12px; cursor:pointer; }
 
 /* ---------- CI SEI? ---------- */
-.section-cta{ background:var(--rust); padding:46px 26px 50px; text-align:center; color:#fff; }
-.h2-cta{ font-family:var(--heading-font); font-weight:400; font-size:54px; line-height:1.15; color:var(--goose); margin:0 0 10px; }
+/* sfondo lilla: titolo arancio e testi/bottone oliva come nel mockup, per restare leggibili */
+.section-cta{ background:var(--m-lilac); padding:46px 26px 50px; text-align:center; color:var(--m-olive); }
+.h2-cta{ font-family:var(--heading-font); font-weight:400; font-size:54px; line-height:1.15; color:var(--m-orange); margin:0 0 10px; }
 .cta-text{ font-size:15px; margin:0 auto 22px; max-width:300px; }
 .btn-form{
-  display:inline-block; background:var(--goose); color:var(--rust); text-decoration:none;
+  display:inline-block; background:var(--m-olive); color:var(--m-paper); text-decoration:none;
   font-weight:700; font-size:17px; padding:16px 34px; border-radius:999px;
-  box-shadow:0 12px 26px rgba(52,30,20,.3);
+  box-shadow:0 12px 26px rgba(52,46,80,.25);
 }
 .cta-note{ font-size:12px; opacity:.85; margin:16px 0 0; }
 
