@@ -92,12 +92,12 @@ button, input, select{ font-family:inherit; font-feature-settings:inherit; }
   z-index:30;
   background:var(--goose);
   color:#8F3110;
-  padding:12px clamp(22px, 7vw, 44px);
+  padding:12px clamp(18px, 5vw, 44px);
   border-radius:999px;
-  font-size:24px;
+  font-size:16px; /* telefoni; 24px da 640px in su (vedi RESPONSIVE) */
   font-weight:800;
   line-height:1.2;
-  letter-spacing:.15em;
+  letter-spacing:.1em;
   white-space:nowrap;
   box-shadow:0 8px 22px rgba(20,28,24,.32);
 }
@@ -395,6 +395,7 @@ button, input, select{ font-family:inherit; font-feature-settings:inherit; }
 /* ---------- RESPONSIVE ---------- */
 @media (min-width:640px){
   :root{ --content-max:600px; }
+  .date-pill{ font-size:24px; letter-spacing:.15em; }
   .hero-names{ font-size:70px; }
   .hero-tagline{ font-size:28px; }
   .map-frame{ height:240px; }
@@ -426,7 +427,7 @@ button, input, select{ font-family:inherit; font-feature-settings:inherit; }
 
 /* schermi molto stretti (iPhone SE e simili) */
 @media (max-width:360px){
-  .date-pill{ font-size:13px; letter-spacing:.09em; padding-inline:18px; }
+  .date-pill{ letter-spacing:.05em; padding-inline:14px; }
   .countdown{ gap:6px; }
   .countdown__label{ font-size:9px; letter-spacing:.08em; }
 }
