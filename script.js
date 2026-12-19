@@ -4,16 +4,16 @@
   /* ---------- Line-up data ---------- */
   var lineup = [
     { side:'lato a', tracks:[
-      { time:'11:30', name:'Welcome drink', song:'Here Comes the Sun – Beatles', icon:'🥂' },
-      { time:'12:00', name:'Cerimonia', song:'Senza Fine – Gino Paoli', icon:'💍' },
-      { time:'13:00', name:'Aperitivo', song:'Champagne Supernova – Oasis', icon:'🍸' },
-      { time:'14:30', name:'Pranzo', song:"That's Amore – Dean Martin", icon:'🍝' }
+      { time:'11:15', name:'Welcome drink', song:'Here Comes the Sun – Beatles', icon:'🥂' },
+      { time:'11:30', name:'Cerimonia', song:'Senza Fine – Gino Paoli', icon:'💍' },
+      { time:'12:30', name:'Aperitivo', song:'Champagne Supernova – Oasis', icon:'🍸' },
+      { time:'14:00', name:'Pranzo', song:"Shut Up and Dance – Walk the moon", icon:'🍝' }
     ]},
     { side:'lato b', tracks:[
-      { time:'18:30', name:'Taglio torta', song:"Sweet Child O' Mine – Guns N' Roses", icon:'🎂' },
+      { time:'17:30', name:'Taglio torta', song:"Conta su di me – Salmo", icon:'🎂' },
       { time:'20:00', name:'Dance floor', song:'Murder on the Dancefloor – Sophie Ellis-Bextor', icon:'🕺' },
-      { time:'23:00', name:'Baci e abbracci', song:"I Don't Want to Miss a Thing – Aerosmith", icon:'🫶' },
-      { time:'00:00', name:"McDonald's", song:'Creep – Radiohead', icon:'🍟' }
+      { time:'23:00', name:'Baci e abbracci', song:"La musica non c'è - Coez", icon:'🫶' },
+      { time:'00:00', name:"McDonald's", song:'Apocalypse – Cigarettes after sex', icon:'🍟' }
     ]}
   ];
   var lineupRoot = document.getElementById('lineup');
