@@ -40,7 +40,7 @@
   });
 
   /* ---------- Countdown ---------- */
-  var target = new Date(2027, 5, 12, 11, 30, 0).getTime();
+  var target = new Date(2027, 5, 12, 11, 15, 0).getTime(); // ritrovo / welcome drink
   var elDays = document.getElementById('cd-days');
   var elHours = document.getElementById('cd-hours');
   var elMin = document.getElementById('cd-min');
@@ -68,7 +68,7 @@
       'BEGIN:VEVENT',
       'UID:alice-andrea-2027@matrimonio.it',
       'DTSTAMP:20260101T000000Z',
-      'DTSTART:20270612T113000',
+      'DTSTART:20270612T111500',
       'DTEND:20270612T230000',
       'SUMMARY:Matrimonio di Alice & Andrea',
       'LOCATION:Convento dei Neveri\\, Via Romano 17\\, 24050 Bariano BG',
