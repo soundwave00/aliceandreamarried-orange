@@ -75,7 +75,6 @@ button, input, select{ font-family:inherit; font-feature-settings:inherit; }
 
 @keyframes spin3d   { to { transform: rotateY(360deg) } }
 @keyframes twinkleA { 0%,100% { opacity:.2; transform:scale(.75) } 50% { opacity:1; transform:scale(1.2) } }
-@keyframes floatyA  { 0%,100% { transform:translateY(0) rotate(-4deg) } 50% { transform:translateY(-7px) rotate(-4deg) } }
 @keyframes wigA     { 0%,100% { transform:rotate(-2.5deg) } 50% { transform:rotate(2.5deg) } }
 @keyframes swayA    { 0%,100% { transform:rotate(8deg) } 50% { transform:rotate(14deg) translateY(-3px) } }
 
@@ -284,22 +283,31 @@ button, input, select{ font-family:inherit; font-feature-settings:inherit; }
 .lineup-footer{ text-align:center; font-size:12px; font-weight:500; opacity:.7; margin:24px 0 0; letter-spacing:.16em; }
 
 /* ---------- VIAGGIO DI NOZZE ---------- */
-.section-honeymoon{ background:var(--sage); padding:46px 22px; position:relative; overflow:hidden; }
-.floaty{ position:absolute; animation:floatyA ease-in-out infinite; }
-.floaty--palm{ top:18px; left:18px; font-size:30px; animation-duration:4s; }
-.floaty--island{ top:14px; right:20px; font-size:26px; animation-duration:5s; }
-.honeymoon-sub{ text-align:center; font-weight:700; letter-spacing:.2em; font-size:13px; color:var(--olive); margin:0 0 4px; }
-.h2-honeymoon{ font-family:var(--heading-font); font-weight:400; font-size:44px; line-height:1.15; text-align:center; color:var(--rust); margin:0 0 24px; }
-.polaroid{
-  background:#fff; padding:12px 12px 0; border-radius:6px;
-  box-shadow:0 18px 34px rgba(52,67,59,.25);
-  transform:rotate(-2.5deg);
-  margin:0 6px 26px;
+/* tutto come nel mockup, tranne lo sfondo verde scuro: kicker e testo passano a toni chiari */
+.section-honeymoon{ background:var(--m-olive); padding:60px 22px 64px; position:relative; overflow:hidden; font-family:var(--mock-font); color:var(--m-paper); }
+.honeymoon-kick{ text-align:center; font-weight:500; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--m-butter); margin:0 0 10px; }
+.h2-honeymoon{ font-family:var(--heading-font); font-weight:400; font-size:44px; line-height:1.15; text-align:center; color:var(--m-orange); margin:0; }
+.honeymoon-lead{ font-weight:300; font-size:15px; line-height:1.75; text-align:center; max-width:470px; margin:26px auto 0; color:var(--m-peach); }
+.honeymoon-gal{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px; margin-top:30px; }
+.pol{
+  margin:0; padding:10px 10px 0; border-radius:6px; background:var(--m-paper);
+  box-shadow:0 14px 26px rgba(20,26,14,.35);
 }
-.polaroid img{ display:block; width:100%; border-radius:3px; }
-.polaroid figcaption{ font-family:var(--heading-font); font-size:38px; line-height:1.2; color:var(--rust); text-align:center; padding:6px 0 14px; }
-.honeymoon-box{ background:var(--paper); border-radius:22px; padding:22px; text-align:center; }
-.honeymoon-box p{ font-size:15px; }
+.pol img{ display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:3px; }
+.pol figcaption{
+  font-family:var(--heading-font); font-size:28px; line-height:1.3; text-align:center;
+  color:var(--m-rust); padding:4px 8px 26px; /* spazio per la "p" lunga di Bimbo */
+}
+.pol--1{ transform:rotate(-2deg); }
+.pol--2{ transform:rotate(1.8deg); }
+.pol--3{ transform:rotate(1.2deg); }
+.pol--4{ transform:rotate(-1.6deg); }
+.honeymoon-box{ background:var(--m-paper); border-radius:28px; padding:24px; margin-top:28px; text-align:center; color:var(--m-olive); }
+.honeymoon-box p{ font-weight:300; font-size:15px; line-height:1.75; }
+@media (max-width:520px){
+  .honeymoon-gal{ grid-template-columns:1fr; }
+  .pol figcaption{ font-size:32px; }
+}
 
 /* ---------- IL NOSTRO REGALO (versione famiglia: al posto della busta) ---------- */
 .section-regalo{ background:var(--cream); padding:46px 22px; }
@@ -399,7 +407,6 @@ button, input, select{ font-family:inherit; font-feature-settings:inherit; }
 @media (prefers-reduced-motion: reduce){
   .star{ animation:none; opacity:1; transform:scale(1); }
   .disco-sphere{ animation:none; }
-  .floaty{ animation:none; transform:translateY(0) rotate(-4deg); }
   .footer-photo{ animation:none; transform:rotate(0deg); }
   .si-balla{ animation:none; transform:rotate(10deg); }
 }
