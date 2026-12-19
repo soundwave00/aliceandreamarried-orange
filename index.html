@@ -18,6 +18,11 @@
 <link rel="preload" href="assets/fonts/BimboSharpie.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/CocomatPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
+<!-- Lexend: il font del nuovo mockup (countdown, dove & quando, viaggio, FAQ) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -64,21 +69,21 @@
     <p class="hero-tagline"><span class="sr-only">l'amore è una grande festa</span><span aria-hidden="true">l'amore <span class="grave">e</span> una grande festa</span></p>
 
     <div class="countdown" aria-live="polite" aria-label="Conto alla rovescia al matrimonio">
-      <div class="countdown__box">
+      <div class="countdown__box countdown__box--sky">
         <div class="countdown__num" id="cd-days">–</div>
-        <div class="countdown__label">GIORNI</div>
+        <div class="countdown__label">giorni</div>
       </div>
-      <div class="countdown__box">
+      <div class="countdown__box countdown__box--mint">
         <div class="countdown__num" id="cd-hours">–</div>
-        <div class="countdown__label">ORE</div>
+        <div class="countdown__label">ore</div>
       </div>
-      <div class="countdown__box">
+      <div class="countdown__box countdown__box--butter">
         <div class="countdown__num" id="cd-min">–</div>
-        <div class="countdown__label">MIN</div>
+        <div class="countdown__label">minuti</div>
       </div>
-      <div class="countdown__box">
+      <div class="countdown__box countdown__box--lilac">
         <div class="countdown__num" id="cd-sec">–</div>
-        <div class="countdown__label">SEC</div>
+        <div class="countdown__label">secondi</div>
       </div>
     </div>
 
