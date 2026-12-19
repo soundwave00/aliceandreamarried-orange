@@ -332,28 +332,37 @@ button, input, select{ font-family:inherit; font-feature-settings:inherit; }
 .cta-note{ font-size:12px; opacity:.85; margin:16px 0 0; }
 
 /* ---------- FAQ ---------- */
-.section-faq{ background:var(--paper); padding:46px 22px; }
-.section-faq .h2-center{ color:var(--terracotta); }
+/* come nel mockup: <details> pastello a rotazione, "+" in un cerchio oliva che ruota quando si apre */
+.section-faq{ background:var(--m-paper); padding:60px 22px 64px; font-family:var(--mock-font); color:var(--m-olive); }
+.section-faq .h2-center{ color:var(--m-orange); margin-bottom:36px; font-size:min(42px, 9vw); white-space:nowrap; }
 .faq-list{ display:flex; flex-direction:column; gap:12px; }
-.faq-item{ border-radius:18px; overflow:hidden; }
-.faq-item--sky{ background:var(--sky); }
-.faq-item--sage{ background:var(--sage); }
-.faq-item--cream{ background:var(--goose); }
-.faq-q{
-  width:100%; border:0; background:transparent; text-align:left; padding:17px 18px;
-  font-size:15px; font-weight:700; color:var(--ink); cursor:pointer;
-  display:flex; justify-content:space-between; gap:12px; align-items:center;
-  min-height:44px;
+.faq-item{ border-radius:20px; overflow:hidden; }
+.faq-item:nth-child(4n+1){ background:var(--m-sky); }
+.faq-item:nth-child(4n+2){ background:var(--m-mint); }
+.faq-item:nth-child(4n+3){ background:var(--m-butter); }
+.faq-item:nth-child(4n){ background:var(--m-peach); }
+.faq-item summary{
+  list-style:none; cursor:pointer;
+  display:flex; justify-content:space-between; align-items:center; gap:16px;
+  padding:18px 20px; min-height:56px;
+  font-weight:500; font-size:15px; line-height:1.4;
 }
-.faq-q__icon{ flex:none; font-size:20px; color:var(--rust); }
-.faq-a{ padding:0 18px 18px; font-size:14px; }
-.faq-a[hidden]{ display:none; }
+.faq-item summary::-webkit-details-marker{ display:none; }
+.faq-item summary:focus-visible{ outline:3px solid var(--m-orange); outline-offset:3px; border-radius:20px; }
+.faq-pm{
+  flex:none; width:28px; height:28px; border-radius:50%;
+  background:var(--m-olive); color:var(--m-paper);
+  display:grid; place-items:center; font-size:18px; line-height:1;
+  transition:transform .2s;
+}
+.faq-item[open] .faq-pm{ transform:rotate(45deg); }
+.faq-a{ padding:0 20px 18px; font-weight:300; font-size:14px; line-height:1.7; }
 .hotel-list{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
 .hotel-list a{
-  color:var(--ink); font-weight:700; background:#fff; padding:10px 12px; border-radius:11px;
-  text-decoration:none; display:flex; justify-content:space-between; min-height:44px; align-items:center;
+  color:var(--m-olive); font-weight:500; background:#fff; padding:10px 14px; border-radius:14px;
+  text-decoration:none; display:flex; justify-content:space-between; gap:10px; min-height:44px; align-items:center;
 }
-.hotel-list a span{ opacity:.65; font-weight:500; }
+.hotel-list a span{ flex:none; opacity:.7; font-weight:300; }
 
 /* ---------- FOOTER ---------- */
 .footer{ background:var(--olive-deep); padding:44px 24px 34px; text-align:center; color:var(--goose); }
@@ -374,6 +383,7 @@ button, input, select{ font-family:inherit; font-feature-settings:inherit; }
   .hero-tagline{ font-size:28px; }
   .map-frame{ height:240px; }
   .h2-center, .h2-honeymoon{ font-size:48px; }
+  .section-faq .h2-center{ font-size:48px; }
   .h2-lineup{ font-size:56px; }
 }
 
@@ -408,6 +418,7 @@ button, input, select{ font-family:inherit; font-feature-settings:inherit; }
 @media (prefers-reduced-motion: reduce){
   .star{ animation:none; opacity:1; transform:scale(1); }
   .disco-sphere{ animation:none; }
+  .faq-pm{ transition:none; }
   .footer-photo{ animation:none; transform:rotate(0deg); }
   .si-balla{ animation:none; transform:rotate(10deg); }
 }

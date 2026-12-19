@@ -107,23 +107,13 @@
     copyTimer = setTimeout(function(){ copyBtn.textContent = 'Copia IBAN'; }, 1600);
   });
 
-  /* ---------- FAQ accordion ---------- */
-  var faqButtons = Array.prototype.slice.call(document.querySelectorAll('.faq-q'));
-  faqButtons.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var panel = document.getElementById(btn.getAttribute('aria-controls'));
-      var willOpen = btn.getAttribute('aria-expanded') !== 'true';
-      faqButtons.forEach(function(other){
-        var otherPanel = document.getElementById(other.getAttribute('aria-controls'));
-        other.setAttribute('aria-expanded', 'false');
-        other.querySelector('.faq-q__icon').textContent = '+';
-        otherPanel.hidden = true;
-      });
-      if (willOpen) {
-        btn.setAttribute('aria-expanded', 'true');
-        btn.querySelector('.faq-q__icon').textContent = '−';
-        panel.hidden = false;
-      }
+  /* ---------- FAQ: <details> nativi, una sola risposta aperta alla volta ----------
+     (l'attributo name="faq" lo fa gia' nei browser recenti; questo copre i piu' vecchi) */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    item.addEventListener('toggle', function(){
+      if (!item.open) return;
+      faqItems.forEach(function(other){ if (other !== item) other.open = false; });
     });
   });
 })();
