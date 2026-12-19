@@ -14,9 +14,9 @@
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>💍</text></svg>">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/Bristol.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="assets/fonts/BimboSharpie.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/CocomatPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -61,6 +61,7 @@
     <div class="hero-spacer"></div>
 
     <h1 class="hero-names">Alice <span class="amp">&amp;</span> Andrea</h1>
+    <p class="hero-tagline"><span class="sr-only">l'amore è una grande festa</span><span aria-hidden="true">l'amore <span class="grave">e</span> una grande festa</span></p>
 
     <div class="countdown" aria-live="polite" aria-label="Conto alla rovescia al matrimonio">
       <div class="countdown__box">
@@ -81,7 +82,7 @@
       </div>
     </div>
 
-    <button class="btn-savedate" id="btn-savedate" type="button">Save the date</button>
+    <button class="btn-savedate" id="btn-savedate" type="button" data-ics>Save the date</button>
   </div>
   </div>
 </section>
@@ -89,13 +90,17 @@
 <section class="section-invito">
   <div class="content">
     <p class="eyebrow">IL NOSTRO INVITO</p>
-    <h2 class="h2-invito">Una festa lunga<br>una vita</h2>
+    <h2 class="h2-invito">una festa lunga<br>una vita</h2>
+    <div class="invito-art">
+      <img src="assets/illustrazioni/oche-vinile.svg" width="1167" height="905" alt="Due oche sposine che ballano su un vinile, sotto una palla da discoteca">
+      <span class="si-balla" aria-hidden="true">si balla</span>
+    </div>
   </div>
 </section>
 
 <section class="section-dove">
   <div class="content">
-    <h2 class="h2-center">Dove &amp; quando</h2>
+    <h2 class="h2-center">dove &amp; quando</h2>
     <div class="card">
       <div class="info-row">
         <div class="info-badge info-badge--sage">📍</div>
@@ -115,6 +120,7 @@
         <iframe title="Mappa Convento dei Neveri" src="https://maps.google.com/maps?q=Convento%20dei%20Neveri%20Via%20Romano%2017%20Bariano%20BG&z=14&output=embed" loading="lazy"></iframe>
       </div>
       <a class="btn-directions" href="https://www.google.com/maps/dir/?api=1&destination=Convento+dei+Neveri,+Via+Romano,+17,+24050+Bariano+BG" target="_blank" rel="noopener">➜ Apri indicazioni su Maps</a>
+      <button class="btn-calendar" type="button" data-ics>📅 Aggiungi al calendario</button>
     </div>
   </div>
 </section>
@@ -122,9 +128,10 @@
 <section class="section-lineup">
   <div class="content">
     <div class="lineup-badge-wrap"><span class="lineup-badge">★ LIVE · 12.06.27 ★</span></div>
-    <h2 class="h2-lineup">The Line-up</h2>
+    <h2 class="h2-lineup">the line-up</h2>
     <p class="lineup-sub">LA SCALETTA DELLA GIORNATA</p>
-    <ul class="lineup-list" id="lineup-list"></ul>
+    <img class="lineup-art" src="assets/illustrazioni/oche.svg" width="1019" height="741" alt="" loading="lazy">
+    <div id="lineup"></div>
     <p class="lineup-footer">— NO REFUND · SOLO BALLI —</p>
   </div>
 </section>
@@ -133,11 +140,12 @@
   <span class="floaty floaty--palm" aria-hidden="true">🌴</span>
   <span class="floaty floaty--island" aria-hidden="true">🏝️</span>
   <div class="content">
-    <h2 class="h2-honeymoon">Viaggio di nozze</h2>
     <p class="honeymoon-sub">DESTINAZIONE: JAMAICA 🇯🇲</p>
-    <div class="honeymoon-photo">
+    <h2 class="h2-honeymoon">viaggio di nozze</h2>
+    <figure class="polaroid">
       <img src="assets/main2.jpg" alt="Alice e Andrea" loading="lazy">
-    </div>
+      <figcaption>one love</figcaption>
+    </figure>
     <div class="honeymoon-box">
       <p>Dopo la festa scappiamo dove il mare è caldo, il rum scorre e le ciabatte sono d'obbligo. <strong>One love</strong> 🌅 — e sì, il vostro regalo potrebbe trasformarsi in un cocktail al tramonto a nome vostro.</p>
     </div>
@@ -146,8 +154,8 @@
 
 <section class="section-regalo">
   <div class="content">
-    <h2 class="h2-center">Il nostro regalo</h2>
-    <div class="card">
+    <h2 class="h2-center">il nostro regalo</h2>
+    <div class="regalo-card">
       <p class="regalo-text">La vostra presenza è il regalo più bello. Per chi desiderasse farci un pensiero per il viaggio di nozze, ecco il nostro IBAN.</p>
       <div class="iban-box">
         <div class="iban-eyebrow">IBAN</div>
@@ -160,7 +168,7 @@
 
 <section class="section-cta">
   <div class="content">
-    <h2 class="h2-cta">Ci sei?</h2>
+    <h2 class="h2-cta">ci sei?</h2>
     <p class="cta-text">Confermaci la tua presenza, allergie e intolleranze compilando il form. Ci metti due minuti!</p>
     <a class="btn-form" href="#" target="_blank" rel="noopener">📝 Compila il form</a>
     <p class="cta-note">Il link verrà aggiunto a breve.</p>
@@ -169,7 +177,7 @@
 
 <section class="section-faq">
   <div class="content">
-    <h2 class="h2-center">Domande &amp; risposte</h2>
+    <h2 class="h2-center">domande &amp; risposte</h2>
     <div class="faq-list">
 
       <div class="faq-item faq-item--sky">
@@ -245,9 +253,10 @@
 <footer class="footer">
   <div class="content">
     <img class="footer-photo" src="assets/stupida3.jpg" alt="Alice e Andrea">
-    <div class="footer-names">Alice &amp; Andrea</div>
+    <div class="footer-names">Alice <span class="amp">&amp;</span> Andrea</div>
     <p class="footer-date">12 giugno 2027 — Convento dei Neveri</p>
-    <p class="footer-tag">Ci vediamo in pista. 🌴💚</p>
+    <p class="footer-tag">ci vediamo in pista</p>
+    <p class="footer-credits">Font: Bimbo Family by Zetafonts — <a href="http://www.zetafonts.com/collection/1755" target="_blank" rel="noopener">zetafonts.com/collection/1755</a></p>
   </div>
 </footer>
 

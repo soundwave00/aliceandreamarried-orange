@@ -3,24 +3,40 @@
 
   /* ---------- Line-up data ---------- */
   var lineup = [
-    { time:'11:30', name:'Welcome drink', icon:'🥂' },
-    { time:'12:00', name:'Cerimonia', icon:'💍' },
-    { time:'13:00', name:'Aperitivo', icon:'🍸' },
-    { time:'14:30', name:'Pranzo', icon:'🍝' },
-    { time:'18:30', name:'Torta', icon:'🎂' },
-    { time:'20:00', name:'Dance floor', icon:'🕺' },
-    { time:'23:00', name:'Baci e abbracci', icon:'🫶' },
-    { time:'00:00', name:"McDonald's", icon:'🍟' }
+    { side:'lato a', tracks:[
+      { time:'11:30', name:'Welcome drink', song:'Here Comes the Sun – Beatles', icon:'🥂' },
+      { time:'12:00', name:'Cerimonia', song:'Senza Fine – Gino Paoli', icon:'💍' },
+      { time:'13:00', name:'Aperitivo', song:'Champagne Supernova – Oasis', icon:'🍸' },
+      { time:'14:30', name:'Pranzo', song:"That's Amore – Dean Martin", icon:'🍝' }
+    ]},
+    { side:'lato b', tracks:[
+      { time:'18:30', name:'Taglio torta', song:"Sweet Child O' Mine – Guns N' Roses", icon:'🎂' },
+      { time:'20:00', name:'Dance floor', song:'Murder on the Dancefloor – Sophie Ellis-Bextor', icon:'🕺' },
+      { time:'23:00', name:'Baci e abbracci', song:"I Don't Want to Miss a Thing – Aerosmith", icon:'🫶' },
+      { time:'00:00', name:"McDonald's", song:'Creep – Radiohead', icon:'🍟' }
+    ]}
   ];
-  var lineupList = document.getElementById('lineup-list');
-  lineup.forEach(function(t){
-    var li = document.createElement('li');
-    li.className = 'lineup-item';
-    li.innerHTML =
-      '<span class="lineup-time">' + t.time + '</span>' +
-      '<span class="lineup-name">' + t.name + '</span>' +
-      '<span class="lineup-icon" aria-hidden="true">' + t.icon + '</span>';
-    lineupList.appendChild(li);
+  var lineupRoot = document.getElementById('lineup');
+  lineup.forEach(function(side){
+    var h = document.createElement('h3');
+    h.className = 'lineup-side';
+    h.textContent = side.side;
+    var ul = document.createElement('ul');
+    ul.className = 'lineup-list';
+    side.tracks.forEach(function(t){
+      var li = document.createElement('li');
+      li.className = 'lineup-item';
+      li.innerHTML =
+        '<span class="lineup-time">' + t.time + '</span>' +
+        '<span class="lineup-text">' +
+          '<span class="lineup-name">' + t.name + '</span>' +
+          '<span class="lineup-song">' + t.song + '</span>' +
+        '</span>' +
+        '<span class="lineup-icon" aria-hidden="true">' + t.icon + '</span>';
+      ul.appendChild(li);
+    });
+    lineupRoot.appendChild(h);
+    lineupRoot.appendChild(ul);
   });
 
   /* ---------- Countdown ---------- */
@@ -44,7 +60,7 @@
   window.addEventListener('beforeunload', function(){ clearInterval(countdownTimer); });
 
   /* ---------- Save the date (.ics) ---------- */
-  document.getElementById('btn-savedate').addEventListener('click', function(){
+  function downloadIcs(){
     var ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
@@ -71,6 +87,9 @@
       a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
     }catch(e){}
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ics]'), function(btn){
+    btn.addEventListener('click', downloadIcs);
   });
 
   /* ---------- Copia IBAN ---------- */
