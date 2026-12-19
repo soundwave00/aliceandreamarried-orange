@@ -226,25 +226,30 @@ button, input, select{ font-family:inherit; font-feature-settings:inherit; }
 }
 
 /* ---------- DOVE & QUANDO ---------- */
-.section-dove{ background:var(--sky); padding:44px 22px; }
+.section-dove{ background:var(--m-sky); padding:44px 22px; }
 .h2-center{ font-family:var(--heading-font); font-weight:400; font-size:42px; line-height:1.3; text-align:center; margin:0 0 22px; color:var(--rust); }
+.section-dove .h2-center{ color:var(--m-orange); }
 .card{ background:var(--paper); border-radius:26px; padding:24px; box-shadow:0 14px 30px rgba(52,67,59,.14); }
-.info-row{ display:flex; gap:14px; align-items:flex-start; margin-bottom:18px; }
-.info-row:last-of-type{ margin-bottom:20px; }
-.info-badge{ flex:none; width:46px; height:46px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:22px; }
-.info-badge--sage{ background:var(--sage); }
-.info-badge--cream{ background:var(--goose); }
-.info-title{ font-weight:800; font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:var(--olive); }
-.info-sub{ font-size:14px; opacity:.8; }
-.map-frame{ border-radius:18px; overflow:hidden; border:3px solid var(--sage); height:190px; margin-bottom:16px; }
+.section-dove .card{ background:var(--m-paper); border-radius:28px; box-shadow:0 14px 30px rgba(76,89,54,.12); }
+/* righe info con le icone e il font del mockup */
+.info-row{ display:flex; gap:16px; align-items:flex-start; padding:10px 0; font-family:var(--mock-font); color:var(--m-olive); }
+.info-row:last-of-type{ margin-bottom:12px; }
+.info-badge{ flex:none; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; color:var(--m-olive); }
+.info-badge--peach{ background:var(--m-peach); }
+.info-badge--butter{ background:var(--m-butter); }
+.info-title{ margin:0; font-weight:700; font-size:16px; line-height:1.35; letter-spacing:.06em; text-transform:uppercase; }
+.info-sub{ margin:4px 0 0; font-weight:300; font-size:14px; line-height:1.5; }
+.map-frame{ border-radius:20px; overflow:hidden; border:3px solid var(--m-mint); height:190px; margin-bottom:16px; }
 .map-frame iframe{ width:100%; height:100%; border:0; display:block; }
-.btn-directions, .btn-calendar{
-  display:flex; align-items:center; justify-content:center; gap:8px; width:100%;
-  font-weight:700; font-size:15px; letter-spacing:.06em; text-transform:uppercase;
-  padding:15px; border-radius:16px; text-decoration:none; cursor:pointer;
+.dove-btns{ display:grid; gap:10px; }
+.btn-pill{
+  display:inline-flex; align-items:center; justify-content:center; width:100%; min-height:52px;
+  padding:14px 26px; border:0; border-radius:999px; cursor:pointer; text-decoration:none;
+  font-family:var(--mock-font); font-weight:500; font-size:14px; letter-spacing:.08em; text-transform:uppercase;
 }
-.btn-directions{ background:var(--olive); color:#fff; border:0; }
-.btn-calendar{ margin-top:10px; background:transparent; color:var(--olive); border:2px solid var(--olive); padding:13px; }
+.btn-pill--olive{ background:var(--m-olive); color:var(--m-paper); }
+.btn-pill--peach{ background:var(--m-peach); color:var(--m-olive); }
+.btn-pill:focus-visible{ outline:3px solid var(--m-orange); outline-offset:3px; }
 
 /* ---------- LINE-UP ---------- */
 /* stessa struttura di prima, ma su verde chiaro: i testi passano a toni scuri per restare leggibili */
