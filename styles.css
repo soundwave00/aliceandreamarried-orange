@@ -350,12 +350,19 @@ button, input, select{ font-family:inherit; font-feature-settings:inherit; }
 }
 .faq-item summary::-webkit-details-marker{ display:none; }
 .faq-item summary:focus-visible{ outline:3px solid var(--m-orange); outline-offset:3px; border-radius:20px; }
+/* il "+" e' disegnato con due barrette (non col carattere), cosi' resta centrato anche ruotato a "x" */
 .faq-pm{
-  flex:none; width:28px; height:28px; border-radius:50%;
+  flex:none; position:relative; width:28px; height:28px; border-radius:50%;
   background:var(--m-olive); color:var(--m-paper);
-  display:grid; place-items:center; font-size:18px; line-height:1;
+  font-size:0; line-height:0;
   transition:transform .2s;
 }
+.faq-pm::before, .faq-pm::after{
+  content:""; position:absolute; left:50%; top:50%;
+  width:12px; height:2px; margin:-1px 0 0 -6px;
+  border-radius:2px; background:currentColor;
+}
+.faq-pm::after{ transform:rotate(90deg); }
 .faq-item[open] .faq-pm{ transform:rotate(45deg); }
 .faq-a{ padding:0 20px 18px; font-weight:300; font-size:14px; line-height:1.7; }
 .hotel-list{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
